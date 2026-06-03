@@ -1,0 +1,67 @@
+\graphicspath{{contents/}}
+
+\section{実施内容の概要}
+AADNS4での解の信頼性を評価するために, 格子解像度を上げた計算格子を作成した.
+
+\section{格子設定}
+ Table 1に去年作成した計算格子の各領域における格子解像度を示す. Flow regionの最小格子幅は $\Delta x_\mathrm{min}/R = 0.008$ を設定していたが, より物体表現を精度良くするために今年はより格子解像度を上げた計算格子を作成した. また, 前の計算格子はT1D2(ピッチ数 $P = 18$, 溝深さ $d/R = 0.2R$)をベースに作成したが, 今回の計算格子はT2D2(ピッチ数 $P = 9$, 溝深さ $d/R = 0.2R$)での解析も行えるように作成した. Table 2に今回作成した計算格子の各領域における格子解像度を示す. またFig.1に解析領域の概略図を示す. Flow regionにおける最小格子幅は0.008から0.004に変更した. これにより溝の深さ方向に50点で捉えることができる. Flow regionの周囲は音の伝搬を捉えるSound regionとし, 回転数 $n = 53.05\ \mathrm{s^{-1}}$, ピッチ数 $P = 9$ での横溝通過周波数nPに対応する1波長分の大きさ, すなわち $28.8R$ とした. 領域内の最大格子幅は, 5倍のnPの1波長を8点以上で捉えられるように $\Delta x_\mathrm{max}/R = 0.72$ とした. 遠方境界の近傍は, 格子を粗くすることで音波を減衰させるためのBuffer regionとし, 最大格子幅をT2D2における横溝通過周波数nP(477 Hz)の半波長である $14.4R$ とした. すなわち, Buffer regionの最大格子幅はT2D2のnPの1波長の1/2である. Buffer regionの大きさは, Sound region端部の格子幅 $\Delta x/R = 0.72$ から格子成長率1.1で最大格子幅 $14.4R$ まで成長させ, さらに外部境界付近ではBuffer regionにおける最大格子幅の格子を4点同じ格子幅で配置することで, 全体として $203.2R$ とした. なお, この長さはT2D2における横溝通過周波数$nP$の5波長以上である. 総格子数は5.5億である.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\linewidth]{2026_computational_grid_revised.pdf}
+  \caption{解析領域の概略図}
+  \label{fig:geometry}
+\end{figure}
+
+\clearpage
+
+\begin{table}[H]
+  \centering
+  \caption{Grid spacing in each region of the previous computational grid}
+  \begin{tabular}{lcccccc}
+    \toprule
+    & \multicolumn{2}{c}{Streamwise resolution}
+    & \multicolumn{2}{c}{Normal resolution}
+    & \multicolumn{2}{c}{Spanwise resolution} \\
+    \cmidrule{2-7}
+    & $\Delta x_\mathrm{min}/R$ & $\Delta x_\mathrm{max}/R$
+    & $\Delta y_\mathrm{min}/R$ & $\Delta y_\mathrm{max}/R$
+    & $\Delta z_\mathrm{min}/R$ & $\Delta z_\mathrm{max}/R$ \\
+    \midrule
+    Flow region   & 0.008 & 0.04  & 0.008 & 0.04  & 0.008 & 0.04  \\
+    Sound region  & 0.04  & 0.36  & 0.04  & 0.36  & 0.04  & 0.36  \\
+    Buffer region & 0.36  & 4.8   & 0.36  & 4.8   & 0.36  & 4.8   \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Grid spacing in each region of the new computational grid}
+  \begin{tabular}{lcccccc}
+    \toprule
+    & \multicolumn{2}{c}{Streamwise resolution}
+    & \multicolumn{2}{c}{Normal resolution}
+    & \multicolumn{2}{c}{Spanwise resolution} \\
+    \cmidrule{2-7}
+    & $\Delta x_\mathrm{min}/R$ & $\Delta x_\mathrm{max}/R$
+    & $\Delta y_\mathrm{min}/R$ & $\Delta y_\mathrm{max}/R$
+    & $\Delta z_\mathrm{min}/R$ & $\Delta z_\mathrm{max}/R$ \\
+    \midrule
+    Flow region   & 0.004 & 0.04  & 0.004 & 0.04  & 0.004 & 0.04  \\
+    Sound region  & 0.04  & 0.36  & 0.04  & 0.36  & 0.04  & 0.36  \\
+    Buffer region & 0.36  & 14.4  & 0.36  & 14.4  & 0.36  & 14.4  \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{今後の予定}
+\begin{itemize}
+  \item 5/7-5/15 今回作成した計算格子を用いてT2D2条件での計算を実施し, 従来格子による結果と比較し, 格子解像度の影響を整理する.
+  \item 5.5/11-5/29 IGA用の計算格子の作成と解析の実行
+  \item 6/1~ 月報資料の作成
+\end{itemize}
+
+
+
+

@@ -1,0 +1,37 @@
+\makeatletter
+\let\oldifstar\@ifstar
+\makeatother
+
+% \usepackage{siunitx}
+\usepackage{siunitx}[=v2]
+
+\sisetup{
+tight-spacing=true,
+inter-unit-product=\ensuremath{{\cdot}},
+list-units = single,
+range-units = single,
+product-units = single,
+group-minimum-digits = 3,
+group-digits=integer,
+group-separator = {,},
+input-decimal-markers = {.}, %avoid wrong result with , being .
+%% Japanese part
+list-final-separator = {, },
+list-pair-separator = {, },
+%%range-phrase = {--} %% thinking...
+range-phrase = {〜} %% thinking...
+}
+
+% For users convenience
+% \degreeCelsius
+% \ohm
+% \degree
+% \arcminute
+% \liter
+% \arcsecond
+% \micro
+
+\makeatletter
+\let\@ifstar\oldifstar
+\makeatother
+

@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
+MAIN_TEX="contents/contents.tex"
+PDF_NAME="$(basename "$PROJECT_DIR").pdf"
+PDF_PATH="$PROJECT_DIR/$PDF_NAME"
+CMD_FILE="/tmp/preview_cmd"
+
+cd "$PROJECT_DIR"
+
+# git初期化
+if [ ! -d .git ]; then
+  git init
+  git add "$MAIN_TEX"
+  git commit -m "initial"
+fi
+
+# コマンドファイル初期化
+printf 'ZOOM=100\nPAGE=1\n' > "$CMD_FILE"
+
+# 初回ビルド
+rm -f .deps .files .fls .fls.md5
+touch "$MAIN_TEX"
+make 2>&1 | tail -5
+
+# 現在のペインID取得
+CURRENT_PANE=$(wezterm cli list | awk 'NR>1 {print $3}' | head -1)
+
+# 右ペイン: PDFプレビュー
+wezterm cli split-pane \
+  --pane-id "$CURRENT_PANE" \
+  --right \
+  --percent 45 \
+  -- bash -c "
+    sleep 0.8
+    CMD='$CMD_FILE'
+    PDF='$PDF_PATH'
+
+    _show() {
+      source \$CMD
+      clear
+      local cols=\$(tput cols)
+      local lines=\$(( \$(tput lines) - 1 ))
+      pdftoppm -r \$((150 * ZOOM / 100)) -png -f \$PAGE -l \$PAGE \
+        \$PDF /tmp/preview_disp 2>/dev/null
+      local png=/tmp/preview_disp-\${PAGE}.png
+      [ -f \$png ] || png=/tmp/preview_disp-0\${PAGE}.png
+      echo \"🖼  ページ:\${PAGE}  ズーム:\${ZOOM}%  [Spc+=]イン [Spc+-]アウト [Spc+0]リセット [Spc+n]次 [Spc+p]前\"
+      /opt/homebrew/bin/timg --pixelation=kitty --title='' -g \${cols}x\${lines} \$png 2>/dev/null
+    }
+
+    _show
+    LAST_PDF=\$(stat -f '%m' \$PDF 2>/dev/null || echo 0)
+    LAST_CMD=\$(stat -f '%m' \$CMD 2>/dev/null || echo 0)
+
+    while true; do
+      sleep 0.3
+      NEW_PDF=\$(stat -f '%m' \$PDF 2>/dev/null || echo 0)
+      NEW_CMD=\$(stat -f '%m' \$CMD 2>/dev/null || echo 0)
+      if [ \"\$NEW_PDF\" != \"\$LAST_PDF\" ] || [ \"\$NEW_CMD\" != \"\$LAST_CMD\" ]; then
+        LAST_PDF=\$NEW_PDF
+        LAST_CMD=\$NEW_CMD
+        _show
+      fi
+    done
+  "
+
+# 左下ペイン: 自動ビルド監視
+wezterm cli split-pane \
+  --pane-id "$CURRENT_PANE" \
+  --bottom \
+  --percent 25 \
+  -- bash -c "
+    cd '$PROJECT_DIR'
+    echo '📦 自動ビルド監視中'
+    echo '──────────────────────────────'
+    LAST=\$(stat -f '%m' '$PROJECT_DIR/$MAIN_TEX' 2>/dev/null || echo 0)
+    while true; do
+      sleep 1
+      NEW=\$(stat -f '%m' '$PROJECT_DIR/$MAIN_TEX' 2>/dev/null || echo 0)
+      if [ \"\$NEW\" != \"\$LAST\" ]; then
+        LAST=\$NEW
+        echo \"\$(date +%H:%M:%S) 変更検知 → ビルド開始\"
+        rm -f '$PROJECT_DIR/.deps'
+        make -C '$PROJECT_DIR' 2>&1 | tail -5 \
+          && echo '✅ BUILD OK' \
+          || echo '❌ BUILD FAILED'
+        git -C '$PROJECT_DIR' add '$MAIN_TEX'
+        git -C '$PROJECT_DIR' commit -m \"auto: \$(date +%H:%M:%S)\" --allow-empty
+      fi
+    done
+  "
+
+# 左上ペイン: エディタ
+nvim "$MAIN_TEX"
+

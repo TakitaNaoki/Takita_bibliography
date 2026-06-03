@@ -1,0 +1,25 @@
+% ==== 必要事項のみ編集 ====
+\newcommand{\reportdate}{2025/5/7}
+\newcommand{\reportnumber}{16}
+\newcommand{\laboratory}{省エネルギー工学研究室}
+\newcommand{\studentid}{M243160}
+\newcommand{\studentname}{滝田直輝}
+\newcommand{\reporttitle}{打合せ報告書}
+% ==========================
+
+\input{template}
+\begin{document}
+\thispagestyle{empty}
+
+\begin{flushright}
+\reportdate\\
+\laboratory\\
+学籍番号 \studentid 氏名 \studentname
+\end{flushright}
+
+\begin{center}
+{\fontsize{14pt}{16.8pt}\selectfont\gtfamily\bfseries \reporttitle\ No.\,\reportnumber} % 16.8 = 14.0 * 1.2
+\end{center}
+\input{contents/contents}
+\end{document}
+

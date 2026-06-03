@@ -1,0 +1,120 @@
+%%%%
+%%%% For checking capitalization, you can use the following way
+%%%%
+% \include{cleveref_jp}
+% \usepackage{ifdraft}
+% \ifdraft{
+% \include{cleveref_debug}
+% }{}
+%%%%
+%%%%
+%%%%
+
+\usepackage[capitalize,compress]{cleveref}
+%\providecommand{\crefrangeconjunction}{--}
+\providecommand{\crefrangeconjunction}{〜}
+\providecommand{\crefrangepreconjunction}{}
+\providecommand{\crefrangepostconjunction}{}
+
+\providecommand{\crefpairconjunction}{，}
+\providecommand{\crefmiddleconjunction}{，}
+\providecommand{\creflastconjunction}{　}
+\providecommand{\crefpairgroupconjunction}{，}
+\providecommand{\crefmiddlegroupconjunction}{，}
+\providecommand{\creflastgroupconjunction}{，}
+
+%Figure
+\crefname{figure}{図}{図}
+\crefformat{figure}{#2図#1#3}
+\crefrangeformat{figure}{#3図#1〜#4#5#2#6}
+\crefmultiformat{figure}{#2図#1#3}{と#2図#1#3}{，#2#1#3}{，#2#1#3}
+\Crefname{figure}{図}{図}
+\Crefformat{figure}{#2図#1#3}
+\Crefrangeformat{figure}{#3図#1〜#4#5#2#6}
+\Crefmultiformat{figure}{#2図#1#3}{と#2図#1#3}{，#2#1#3}{，#2#1#3}
+%tab
+\crefname{table}{表}{表}
+\crefformat{table}{#2表#1#3}
+\crefrangeformat{table}{#3表#1〜#4#5#2#6}
+\crefmultiformat{table}{#2表#1#3}{と#2表#1#3}{，#2#1#3}{，#2#1#3}
+\Crefname{table}{表}{表}
+\Crefformat{table}{#2表#1#3}
+\Crefrangeformat{table}{#3表#1〜#4#5#2#6}
+\Crefmultiformat{table}{#2表#1#3}{と#2表#1#3}{，#2#1#3}{，#2#1#3}
+
+%enumi
+\crefname{enumi}{}{}
+\crefformat{enumi}{#2#1#3}
+\crefrangeformat{enumi}{#3#1〜#4#5#2#6}
+\crefmultiformat{enumi}{#2#1#3}{と#2#1#3}{，#2#1#3}{，#2#1#3}
+\Crefname{enumi}{}{}
+\Crefformat{enumi}{#2#1#3}
+\Crefrangeformat{enumi}{#3#1〜#4#5#2#6}
+\Crefmultiformat{enumi}{#2#1#3}{と#2#1#3}{，#2#1#3}{，#2#1#3}
+
+
+
+
+
+%Eq
+\crefname{equation}{式}{式}
+\crefformat{equation}{式~(#2#1#3) }
+\crefrangeformat{equation}{式~(#3#1#4)〜(#5#2#6)}
+\crefmultiformat{equation}{式~(#2#1#3)}{と (#2#1#3)}{，(#2#1#3)}{，(#2#1#3)}
+
+\Crefname{equation}{式}{式}
+\Crefformat{equation}{式~(#2#1#3) }
+\Crefrangeformat{equation}{式~(#3#1#4)〜(#5#2#6)}
+\Crefmultiformat{equation}{式~(#2#1#3)}{と (#2#1#3)}{，(#2#1#3)}{，(#2#1#3)}
+
+%%rem
+%\crefname{rem}{Remark}{Remarks}
+%\Crefname{rem}{Remark}{Remarks}
+%Section
+\crefformat{section}{#2#1#3}
+\crefformat{subsection}{#2第#1節#3}
+\crefformat{subsubsection}{#2第#1項#3}
+
+\crefrangeformat{section}{#3#1〜#4#5#2#6}
+\crefrangeformat{subsection}{#3第#1〜#4#5#2節#6}
+\crefrangeformat{subsubsection}{#3第#1〜#4#5#2項#6}
+%
+\crefmultiformat{section}{#2#1#3}{と#2#1#3}{，#2#1#3}{，#2#1#3}
+\crefmultiformat{subsection}{#2第#1節#3}{と#2第#1節#3}{，#2第#1節#3}{，#2第#1節#3}
+\crefmultiformat{subsubsection}{#2第#1項#3}{と#2第#1項#3}{，#2第#1項#3}{，#2第#1項#3}
+
+\Crefformat{section}{#2#1#3}
+\Crefformat{subsection}{#2第#1節#3}
+\Crefformat{subsubsection}{#2第#1項#3}
+
+\Crefrangeformat{section}{#3#1〜#4#5#2#6}
+\Crefrangeformat{subsection}{#3第#1〜#4#5#2節#6}
+\Crefrangeformat{subsubsection}{#3第#1〜#4#5#2項#6}
+%
+\Crefmultiformat{section}{#2#1#3}{と#2#1#3}{，#2#1#3}{，#2#1#3}
+\Crefmultiformat{subsection}{#2第#1節#3}{と#2第#1節#3}{，#2第#1節#3}{，#2第#1節#3}
+\Crefmultiformat{subsubsection}{#2第#1項#3}{と#2第#1項#3}{，#2第#1項#3}{，#2第#1項#3}
+
+%%appendix
+
+\crefformat{appendix}{#2#1#3}
+\crefrangeformat{appendix}{#3#1〜#4#5#2#6}
+\crefmultiformat{appendix}{#2#1#3}{と#2#1#3}{，#2#1#3}{，#2#1#3}
+\Crefformat{appendix}{#2#1#3}
+\Crefrangeformat{appendix}{#3#1〜#4#5#2#6}
+\Crefmultiformat{appendix}{#2#1#3}{と#2#1#3}{，#2#1#3}{，#2#1#3}
+
+% https://tex.stackexchange.com/questions/121034/how-to-disable-sorting-in-cleveref-for-one-instance
+%
+% \makeatletter
+% \DeclareRobustCommand{\crefnosort}[1]{%
+%   \begingroup\@cref@sortfalse\cref{#1}\endgroup
+% }
+% \makeatother
+%% This is sorting version
+\makeatletter
+\DeclareRobustCommand{\crefsort}[1]{%
+  \begingroup\@cref@sorttrue\cref{#1}\endgroup
+}
+\makeatother
+
